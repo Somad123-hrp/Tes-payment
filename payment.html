@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment HabibiH Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* == [BAGIAN CSS UNTUK STYLE "KEREN & HD"] == */
+
+        /* Pengaturan Dasar Halaman */
+        body {
+            font-family: 'Poppins', sans-serif; /* Font modern */
+            background-color: #f4f7f6; /* Latar belakang abu-abu lembut */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            color: #333;
+        }
+
+        /* Kontainer Utama (Kotak Putih di Tengah) */
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px; /* Sudut melengkung */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Efek bayangan "HD" */
+            padding: 35px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Judul Utama */
+        h1 {
+            color: #2c3e50; /* Warna biru gelap */
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 1.7rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Kotak untuk Tiap Metode Pembayaran */
+        .payment-method {
+            border: 1px solid #eee; /* Garis batas tipis */
+            border-radius: 15px;
+            margin-bottom: 25px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:last-child {
+            margin-bottom: 10px;
+        }
+
+        /* Logo Pembayaran (DANA & GOPAY & QRIS) */
+        .payment-logo {
+            height: 40px; /* Ukuran logo seragam */
+            margin-bottom: 20px;
+            object-fit: contain;
+            display: block;
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        /* Detail Teks (Label "NOMOR DANA:", dll) */
+        .details p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+            color: #666; /* Warna abu-abu untuk label */
+            line-height: 1.6;
+        }
+        
+        /* Teks di DANA & GOPAY rata kiri */
+        #dana .details, #gopay .details {
+            text-align: left;
+        }
+        
+        /* Teks di QRIS rata tengah */
+        #qris .details {
+            text-align: center;
+        }
+
+        /* Nomor Akun (Dibuat besar & tebal) */
+        .account-number {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #111; /* Warna hitam pekat */
+            margin-top: 5px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            word-break: break-all; /* Agar nomor tidak keluar kotak di HP kecil */
+        }
+
+        /* Nama Akun */
+        .account-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 20px;
+            text-transform: uppercase; /* Huruf besar semua */
+        }
+
+        /* Tombol "Salin Nomor" */
+        .copy-btn {
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer; /* Tanda cursor berubah jadi tangan */
+            transition: all 0.2s ease;
+            width: 100%;
+            display: block;
+            box-sizing: border-box; /* Penting untuk konsistensi ukuran */
+        }
+        
+        /* Efek saat tombol disentuh/hover */
+        .copy-btn:hover {
+            opacity: 0.8;
+            transform: scale(1.02);
+        }
+
+        /* Style saat tombol diklik (berubah jadi hijau) */
+        .copy-btn.copied {
+            background-color: #28a745 !important; /* Warna hijau sukses */
+        }
+
+        /* == [STYLING KHUSUS BRAND] == */
+
+        /* Styling untuk DANA */
+        #dana {
+            border-left: 6px solid #108ee9; /* Garis biru DANA */
+        }
+        #dana .copy-btn {
+            background-color: #108ee9; /* Tombol warna biru DANA */
+        }
+
+        /* Styling untuk GOPAY */
+        #gopay {
+            border-left: 6px solid #0081d6; /* Garis biru GOPAY */
+        }
+        #gopay .copy-btn {
+            background-color: #0081d6; /* Tombol warna biru GOPAY */
+        }
+
+        /* == [STYLING KHUSUS QRIS (BARU)] == */
+        #qris {
+            border-left: 6px solid #e40011; /* Garis merah GPN/QRIS */
+        }
+        
+        /* Gambar QR Code Anda */
+        .qris-code {
+            width: 85%; /* Ukuran QR code */
+            max-width: 280px;
+            margin: 15px auto;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* Nama di bawah QRIS */
+        .qris-name {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Tombol "Simpan QR" (dibuat jadi link download) */
+        #qris .copy-btn {
+            background-color: #333; /* Warna tombol download */
+            text-decoration: none; /* Hilangkan garis bawah link */
+        }
+        #qris .copy-btn:hover {
+            background-color: #111;
+            opacity: 1; /* Reset opacity hover */
+        }
+
+
+        /* Penyesuaian untuk layar HP (Responsive) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .account-number {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>PAYMENT HABIBIH STORE</h1>
+
+        <div class="payment-method" id="qris">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Logo_QRIS.svg/2560px-Logo_QRIS.svg.png" alt="QRIS Logo" class="payment-logo" style="height: 35px;">
+            
+            <div class="details">
+                <p>Scan untuk membayar (Support Semua E-Wallet & M-Banking)</p>
+                
+                <img src="qris.png" alt="QR Code HabibiH Store" class="qris-code">
+                
+                <p class="account-name qris-name">A.N: HABIBIH HARAHAP</p>
+            </div>
+            
+            <a href="qris.png" download="QRIS_HabibiH_Store.png" class="copy-btn">Simpan QR Code</a>
+        </div>
+
+
+        <div class="payment-method" id="dana">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Logo_dana_blue.svg/2560px-Logo_dana_blue.svg.png" alt="DANA Logo" class="payment-logo">
+            
+            <div class="details">
+                <p>NOMOR DANA:</p>
+                <p class="account-number" id="dana-number">085135366878</p>
+                
+                <p>ATAS NAMA:</p>
+                <p class="account-name">HABIBIN HARAHAP</p>
+            </div>
+            
+            <button class="copy-btn" data-target="dana-number">Salin Nomor</button>
+        </div>
+
+        <div class="payment-method" id="gopay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Gopay_logo.svg/2560px-Gopay_logo.svg.png" alt="GOPAY Logo" class="payment-logo">
+            
+            <div class="details">
+                <p>NOMOR GOPAY:</p>
+                <p class="account-number" id="gopay-number">085169123955</p>
+                
+                <p>ATAS NAMA:</p>
+                <p class="account-name">HABIBIH HARAHAP</p>
+            </div>
+
+            <button class="copy-btn" data-target="gopay-number">Salin Nomor</button>
+        </div>
+    </div>
+
+    <script>
+        // Menjalankan script setelah semua halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ambil semua tombol "Salin" (hanya yang tag <button>)
+            const copyButtons = document.querySelectorAll('button.copy-btn');
+            
+            // Loop setiap tombol
+            copyButtons.forEach(button => {
+                // Tambahkan fungsi "click"
+                button.addEventListener('click', () => {
+                    // Ambil ID target dari atribut 'data-target'
+                    const targetId = button.getAttribute('data-target');
+                    // Ambil elemen berdasarkan ID (elemen <p> yang berisi nomor)
+                    const targetElement = document.getElementById(targetId);
+                    // Ambil teks (nomor) dari elemen tersebut
+                    const textToCopy = targetElement.innerText;
+                    
+                    // Gunakan API modern untuk menyalin ke clipboard
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        // Jika SUKSES disalin:
+                        const originalText = button.innerText; // Simpan teks asli tombol
+                        
+                        button.innerText = 'Tersalin!'; // Ubah teks tombol
+                        button.classList.add('copied'); // Tambah kelas 'copied' (untuk warna hijau)
+                        
+                        // Kembalikan ke teks semula setelah 2 detik
+                        setTimeout(() => {
+                            button.innerText = originalText;
+                            button.classList.remove('copied');
+                        }, 2000);
+                        
+                    }).catch(err => {
+                        // Jika GAGAL disalin (jarang terjadi)
+                        console.error('Gagal menyalin: ', err);
+                        alert('Gagal menyalin nomor.');
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
